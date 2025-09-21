@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surajit & Samrat Digital Tourism</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #25D366;
+            --secondary: #128C7E;
+            --accent: #34B7F1;
+            --light: #ffffff;
+            --dark: #0c1317;
+            --gray: #8696a0;
+            --bg-gradient: linear-gradient(135deg, #25D366, #128C7E, #34B7F1);
+        }
+        
+        body {
+            background-color: #e6f4f2;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(18, 140, 126, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(52, 183, 241, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(37, 211, 102, 0.1) 0%, transparent 25%);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            10% { transform: rotate(14deg); }
+            20% { transform: rotate(-8deg); }
+            30% { transform: rotate(14deg); }
+            40% { transform: rotate(-4deg); }
+            50% { transform: rotate(10deg); }
+            60% { transform: rotate(0deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes sparkle {
+            0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+            50% { opacity: 1; transform: translate(20px, -20px) scale(1.2); }
+            100% { opacity: 0; transform: translate(40px, -40px) scale(0.5); }
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--bg-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: var(--bg-gradient);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons button {
+            padding: 10px 22px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .login-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary) !important;
+            margin-right: 10px;
+        }
+        
+        .register-btn {
+            background: var(--bg-gradient);
+            color: white;
+            background-size: 200% auto;
+            animation: gradientShift 5s infinite;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .auth-buttons button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-153729060546-4fa14d6d3fbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .search-bar {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-bar button {
+            padding: 18px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-bar button:hover {
+            background: #1da851;
+            transform: translateY(-2px);
+        }
+        
+        /* Floating elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 50px;
+            height: 50px;
+            top: 60%;
+            left: 80%;
+            animation: float 12s infinite ease-in-out;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 70px;
+            height: 70px;
+            top: 70%;
+            left: 15%;
+            animation: float 18s infinite ease-in-out;
+        }
+        
+        /* Sparkle elements */
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+        }
+        
+        .sparkle:nth-child(1) {
+            top: 30%;
+            left: 20%;
+            animation: sparkle 4s infinite;
+        }
+        
+        .sparkle:nth-child(2) {
+            top: 50%;
+            left: 80%;
+            animation: sparkle 5s infinite 1s;
+        }
+        
+        .sparkle:nth-child(3) {
+            top: 70%;
+            left: 40%;
+            animation: sparkle 6s infinite 2s;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            background: var(--bg-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--bg-gradient);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+            animation: gradientShift 5s infinite;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 30px auto 0;
+            font-size: 1.1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            text-align: center;
+            padding: 40px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--bg-gradient);
+            background-size: 200% auto;
+            animation: gradientShift 5s infinite;
+            transition: all 0.4s ease;
+            z-index: -1;
+            opacity: 0;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+        
+        .feature-card:hover:before {
+            height: 100%;
+            opacity: 1;
+        }
+        
+        .feature-card:hover .feature-icon {
+            color: white;
+            transform: rotateY(360deg) scale(1.2);
+        }
+        
+        .feature-card:hover h3,
+        .feature-card:hover p {
+            color: white;
+        }
+        
+        .feature-card:hover button {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .feature-icon {
+            font-size: 50px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            transition: all 0.5s ease;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.5rem;
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            transition: color 0.3s;
+        }
+        
+        .feature-card button {
+            padding: 12px 25px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(52, 183, 241, 0.3);
+        }
+        
+        .feature-card button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(52, 183, 241, 0.4);
+        }
+        
+        /* Animation for feature cards */
+        .feature-card:nth-child(1) { animation: fadeIn 1s ease-out 0.2s both; }
+        .feature-card:nth-child(2) { animation: fadeIn 1s ease-out 0.4s both; }
+        .feature-card:nth-child(3) { animation: fadeIn 1s ease-out 0.6s both; }
+        .feature-card:nth-child(4) { animation: fadeIn 1s ease-out 0.8s both; }
+        .feature-card:nth-child(5) { animation: fadeIn 1s ease-out 1s both; }
+        .feature-card:nth-child(6) { animation: fadeIn 1s ease-out 1.2s both; }
+        .feature-card:nth-child(7) { animation: fadeIn 1s ease-out 1.4s both; }
+        
+        /* Weather Alert */
+        .weather-alert {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            padding: 20px 25px;
+            border-radius: 15px;
+            margin: 50px 0;
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            border-left: 5px solid #ff4757;
+        }
+        
+        .weather-alert h3 {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .weather-alert h3 i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .weather-alert p {
+            margin: 0;
+        }
+        
+        /* Forms */
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            margin: 50px auto;
+            max-width: 600px;
+            animation: fadeIn 1s ease-out;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+            font-size: 2rem;
+        }
+        
+        .form-container h2:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--bg-gradient);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+            animation: gradientShift 5s infinite;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--bg-gradient);
+            background-size: 200% auto;
+            animation: gradientShift 5s infinite;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+            border-radius: 10px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+            transition: transform 0.3s;
+        }
+        
+        .footer-column ul li:hover {
+            transform: translateX(5px);
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 15px;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--bg-gradient);
+            background-size: 200% auto;
+            animation: gradientShift 5s infinite;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            animation: gradientShift 5s infinite, bounce 2s infinite;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+            }
+            
+            .hero {
+                padding: 100px 0;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+            }
+            
+            .search-bar input {
+                border-radius: 50px;
+                margin-bottom: 10px;
+            }
+            
+            .search-bar button {
+                border-radius: 50px;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+        }
+        
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+        }
+        
+        /* Special WhatsApp-inspired elements */
+        .chat-bubble {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            z-index: 99;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+        }
+        
+        .wave-hand {
+            display: inline-block;
+            animation: wave 2s infinite;
+            transform-origin: 70% 70%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-globe-asia"></i>
+                    <h1>Surajit & Samrat Digital Tourism</h1>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#home-rent">Home Rent</a></li>
+                    <li><a href="#car-rent">Car Rent</a></li>
+                    <li><a href="#cuisine">Local Cuisine</a></li>
+                    <li><a href="#weather">Weather</a></li>
+                    <li><a href="#map">Map Routes</a></li>
+                    <li><a href="#tourism">Tourism Places</a></li>
+                    <li><a href="#agriculture">Agriculture</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="login-btn" onclick="openModal('loginModal')">Login</button>
+                    <button class="register-btn" onclick="openModal('registerModal')">Register</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+        </div>
+        <div class="container hero-content">
+            <h2>Explore The World With Us <span class="wave-hand">👋</span></h2>
+            <p>Your gateway to unforgettable experiences, from home rentals to agricultural tourism</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for destinations, activities, or products...">
+                <button><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Discover a wide range of services designed to make your travel experience memorable and seamless</p>
+            </div>
+
+            <!-- Weather Alert -->
+            <div class="weather-alert">
+                <div>
+                    <h3><i class="fas fa-exclamation-triangle"></i> Weather Alert</h3>
+                    <p>Heavy rainfall expected in northern regions from Friday to Sunday. Plan your travel accordingly and stay safe.</p>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <!-- Home Rent -->
+                <div class="feature-card" id="home-rent">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Home Rentals</h3>
+                    <p>Find comfortable and affordable accommodations for your stay.</p>
+                    <button onclick="openModal('homeRentModal')">Browse Homes</button>
+                </div>
+
+                <!-- Car Rent -->
+                <div class="feature-card" id="car-rent">
+                    <div class="feature-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Car Rentals</h3>
+                    <p>Rent a car for convenient travel during your trip.</p>
+                    <button onclick="openModal('carRentModal')">Rent a Car</button>
+                </div>
+
+                <!-- Local Cuisine -->
+                <div class="feature-card" id="cuisine">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Local Cuisine</h3>
+                    <p>Discover and book authentic local dining experiences.</p>
+                    <button onclick="openModal('cuisineModal')">Explore Cuisine</button>
+                </div>
+
+                <!-- Map Routes -->
+                <div class="feature-card" id="map">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Best Map Routes</h3>
+                    <p>Find the most efficient routes to popular destinations.</p>
+                    <button onclick="openModal('mapModal')">View Routes</button>
+                </div>
+
+                <!-- Tourism Places -->
+                <div class="feature-card" id="tourism">
+                    <div class="feature-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Tourism Places</h3>
+                    <p>Explore must-visit attractions and hidden gems.</p>
+                    <button onclick="openModal('tourismModal')">Discover Places</button>
+                </div>
+
+                <!-- Agricultural Products -->
+                <div class="feature-card" id="agriculture">
+                    <div class="feature-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Agricultural Products</h3>
+                    <p>Buy fresh, locally grown produce and products.</p>
+                    <button onclick="openModal('agriProductsModal')">Shop Now</button>
+                </div>
+
+                <!-- E-Learning -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Modern Agriculture E-Learning</h3>
+                    <p>Learn about modern farming techniques and sustainable practices.</p>
+                    <button onclick="openModal('learningModal')">Start Learning</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <div class="form-container">
+        <h2>Create an Account</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+                <label for="userType">I want to:</label>
+                <select id="userType" required>
+                    <option value="">Select option</option>
+                    <option value="travel">Book travel services</option>
+                    <option value="rent-out">Rent out my home/car</option>
+                    <option value="both">Both</option>
+                </select>
+            </div>
+            <button type="submit" class="submit-btn">Register Now</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>Surajit & Samrat Digital Tourism combines tourism with agricultural experiences, offering a unique travel experience for everyone.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#home-rent">Home Rent</a></li>
+                        <li><a href="#car-rent">Car Rent</a></li>
+                        <li><a href="#cuisine">Local Cuisine</a></li>
+                        <li><a href="#weather">Weather Alert</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#map">Best Map Routes</a></li>
+                        <li><a href="#tourism">Tourism Places</a></li>
+                        <li><a href="#agriculture">Agricultural Products</a></li>
+                        <li><a href="#e-learning">Modern Agriculture E-Learning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Green Valley, Agro City</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope"></i> info@surajitsamrat.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Surajit & Samrat Digital Tourism. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat Bubble -->
+    <div class="chat-bubble">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- Back to top button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Modal functionality
+        function openModal(modalId) {
+            // In a real implementation, this would show a modal
+            // For this example, we'll show an alert
+            if (modalId === 'registerModal') {
+                document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+            } else if (modalId === 'loginModal') {
+                alert('Login page would open here. In a real implementation, this would be a modal or separate page.');
+            } else {
+                alert('Service booking page would open here. In a real implementation, this would be a modal or separate page.');
+            }
+        }
+
+        // Form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for registering with Surajit & Samrat Digital Tourism!');
+            // Here you would typically send the form data to a server
+        });
+
+        // Back to top button
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Animation on scroll
+        const featureCards = document.querySelectorAll('.feature-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        featureCards.forEach(card => {
+            card.style.animationPlayState = 'paused';
+            observer.observe(card);
+        });
+        
+        // WhatsApp chat bubble click
+        document.querySelector('.chat-bubble').addEventListener('click', function() {
+            alert('Welcome to Surajit & Samrat Digital Tourism! How can we help you today?');
+        });
+    </script>
+</body>
+</html>
